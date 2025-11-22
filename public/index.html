@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <title>血糖紀錄小助手</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="page">
+    <header class="header">
+      <h1>血糖紀錄小助手</h1>
+      <p class="subtitle">簡單紀錄．看得清楚．掌握自己的血糖</p>
+    </header>
+
+    <main>
+      <!-- 填寫區 -->
+      <section class="card">
+        <h2>新增今日血糖紀錄</h2>
+        <form id="bloodForm">
+          <div class="form-row">
+            <label for="date">日期</label>
+            <input type="date" id="date" required />
+          </div>
+
+          <div class="form-row">
+            <label for="timePart">量測時段</label>
+            <select id="timePart" required>
+              <option value="">請選擇</option>
+              <option value="早餐前">早餐前</option>
+              <option value="早餐後">早餐後</option>
+              <option value="午餐前">午餐前</option>
+              <option value="午餐後">午餐後</option>
+              <option value="晚餐前">晚餐前</option>
+              <option value="晚餐後">晚餐後</option>
+              <option value="睡前">睡前</option>
+              <option value="半夜">半夜</option>
+            </select>
+          </div>
+
+          <div class="form-row">
+            <label for="value">血糖值（mg/dL）</label>
+            <input
+              type="number"
+              id="value"
+              min="20"
+              max="600"
+              step="1"
+              placeholder="請輸入血糖數值"
+              required
+            />
+          </div>
+
+          <div class="form-row">
+            <label for="note">備註（可略）</label>
+            <textarea
+              id="note"
+              rows="2"
+              placeholder="例如：今天吃了外食、運動 30 分鐘…"
+            ></textarea>
+          </div>
+
+          <button type="submit" class="btn-primary">＋ 儲存這筆紀錄</button>
+          <p id="message" class="message"></p>
+        </form>
+
+        <div class="tips">
+          <p>📌 <strong>小提醒（一般成人參考範圍，實際請依照醫師指示）：</strong></p>
+          <ul>
+            <li>空腹：80～130 mg/dL 左右</li>
+            <li>飯後兩小時：低於 180 mg/dL</li>
+          </ul>
+        </div>
+      </section>
+
+      <!-- 紀錄列表 -->
+      <section class="card">
+        <div class="list-header">
+          <h2>歷史血糖紀錄</h2>
+          <button id="clearAll" class="btn-secondary">清除全部紀錄</button>
+        </div>
+
+        <div class="table-wrapper">
+          <table>
+            <thead>
+              <tr>
+                <th>日期</th>
+                <th>時段</th>
+                <th>血糖值</th>
+                <th>狀態</th>
+                <th>備註</th>
+              </tr>
+            </thead>
+            <tbody id="recordBody">
+              <!-- 由 main.js 動態插入 -->
+            </tbody>
+          </table>
+        </div>
+        <p class="hint">
+          ✅ 資料暫存於手機／電腦的瀏覽器（localStorage），重開網頁仍會保留。<br />
+          📷 如要給醫師看，可以截圖或把數值抄寫下來。
+        </p>
+      </section>
+    </main>
+  </div>
+
+  <script src="main.js"></script>
+</body>
+</html>

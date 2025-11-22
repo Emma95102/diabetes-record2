@@ -1,0 +1,209 @@
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI",
+    sans-serif;
+  background-color: #f5f7fb;
+  color: #222;
+}
+
+.page {
+  max-width: 960px;
+  margin: 0 auto;
+  padding: 16px;
+}
+
+.header {
+  text-align: center;
+  margin-bottom: 16px;
+}
+
+.header h1 {
+  font-size: 2rem;
+  margin: 8px 0;
+  color: #1450a3;
+}
+
+.subtitle {
+  font-size: 1rem;
+  color: #555;
+}
+
+.card {
+  background-color: #ffffff;
+  border-radius: 12px;
+  padding: 16px;
+  margin-bottom: 16px;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.06);
+}
+
+.card h2 {
+  font-size: 1.4rem;
+  margin-top: 0;
+  margin-bottom: 12px;
+}
+
+.form-row {
+  display: flex;
+  flex-direction: column;
+  margin-bottom: 12px;
+}
+
+.form-row label {
+  font-size: 1rem;
+  margin-bottom: 4px;
+}
+
+input,
+select,
+textarea {
+  font-size: 1.1rem;
+  padding: 8px 10px;
+  border-radius: 8px;
+  border: 1px solid #cfd3e1;
+}
+
+input:focus,
+select:focus,
+textarea:focus {
+  outline: none;
+  border-color: #1450a3;
+  box-shadow: 0 0 0 2px rgba(20, 80, 163, 0.15);
+}
+
+.btn-primary,
+.btn-secondary {
+  font-size: 1.1rem;
+  padding: 10px 14px;
+  border-radius: 999px;
+  border: none;
+  cursor: pointer;
+}
+
+.btn-primary {
+  background-color: #1450a3;
+  color: #fff;
+  width: 100%;
+  margin-top: 4px;
+}
+
+.btn-primary:hover {
+  background-color: #0f3b7b;
+}
+
+.btn-secondary {
+  background-color: #ffffff;
+  color: #d40000;
+  border: 1px solid #d40000;
+}
+
+.btn-secondary:hover {
+  background-color: #ffecec;
+}
+
+.message {
+  font-size: 1rem;
+  margin-top: 8px;
+  min-height: 1.2em;
+}
+
+.message.success {
+  color: #0a8a4a;
+}
+
+.message.error {
+  color: #d40000;
+}
+
+.tips {
+  margin-top: 12px;
+  font-size: 0.95rem;
+  background: #f0f6ff;
+  padding: 10px;
+  border-radius: 8px;
+}
+
+.tips ul {
+  padding-left: 20px;
+  margin: 4px 0 0;
+}
+
+.list-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.table-wrapper {
+  margin-top: 10px;
+  overflow-x: auto;
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+  min-width: 600px;
+}
+
+th,
+td {
+  border-bottom: 1px solid #e3e7f0;
+  padding: 8px;
+  font-size: 1rem;
+}
+
+th {
+  background-color: #f1f3f9;
+  text-align: left;
+}
+
+td {
+  vertical-align: top;
+}
+
+/* 血糖狀態顏色 */
+.status-normal {
+  color: #0a8a4a;
+  font-weight: 600;
+}
+
+.status-high {
+  color: #d40000;
+  font-weight: 600;
+}
+
+.status-low {
+  color: #e26b00;
+  font-weight: 600;
+}
+
+.hint {
+  margin-top: 10px;
+  font-size: 0.9rem;
+  color: #555;
+}
+
+/* 手機版優化 */
+@media (max-width: 600px) {
+  .header h1 {
+    font-size: 1.6rem;
+  }
+
+  .card {
+    padding: 12px;
+  }
+
+  table {
+    min-width: 100%;
+  }
+
+  th,
+  td {
+    font-size: 0.95rem;
+  }
+}
